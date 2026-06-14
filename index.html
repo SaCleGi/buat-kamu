@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TOP UP ASIK - Website top up game, pulsa, paket data, dan hiburan digital seperti Spotify, Netflix, YouTube Premium, Vidio, dan lainnya.">
+    <meta name="keywords" content="top up game, top up mobile legends, top up pubg, top up free fire, beli pulsa, spotify premium, top up asik">
+    <title>TOP UP ASIK | Top Up Game, Pulsa, dan Entertainment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #050506;
+            --bg-2: #0d0d10;
+            --panel: rgba(18, 19, 22, 0.86);
+            --panel-solid: #121316;
+            --line: rgba(255, 255, 255, 0.12);
+            --line-strong: rgba(255, 255, 255, 0.22);
+            --text: #f6f7f2;
+            --muted: #b7bac3;
+            --soft: #7e8492;
+            --gold: #f5c75d;
+            --cyan: #21d4ef;
+            --lime: #a8ff65;
+            --red: #ff4f5d;
+            --violet: #8e7dff;
+            --green: #2fe6a1;
+            --shadow: 0 26px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(245, 199, 93, 0.12), transparent 32%),
+                linear-gradient(225deg, rgba(33, 212, 239, 0.11), transparent 34%),
+                linear-gradient(180deg, var(--bg) 0%, #0a0b0e 48%, #050506 100%);
+            color: var(--text);
+            font-family: "Inter", Arial, sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.22));
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.54));
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            border-bottom: 1px solid var(--line);
+            background: rgba(5, 5, 6, 0.78);
+            backdrop-filter: blur(18px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 72px;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(245, 199, 93, 0.72);
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(245, 199, 93, 0.22), rgba(33, 212, 239, 0.13));
+            color: var(--gold);
+            box-shadow: 0 0 30px rgba(245, 199, 93, 0.22);
+        }
+
+        .brand-name {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-name strong {
+            font-family: "Rajdhani", Arial, sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            margin-top: 4px;
+            color: var(--soft);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--muted);
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            padding: 10px 4px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn,
+        .primary-btn,
+        .ghost-btn,
+        .chip-btn,
+        .pick-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            min-height: 44px;
+            padding: 0 15px;
+            color: var(--text);
+            font-weight: 800;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .icon-btn {
+            width: 44px;
+            padding: 0;
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .icon-btn:hover,
+        .ghost-btn:hover,
+        .chip-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--line-strong);
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .primary-btn {
+            border-color: rgba(245, 199, 93, 0.78);
+            background: linear-gradient(135deg, #f7d36b, #f09c38);
+            color: #111;
+            box-shadow: 0 15px 38px rgba(245, 199, 93, 0.2);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #ffe58a, #f4ad47);
+        }
+
+        .ghost-btn {
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+            background-image:
+                linear-gradient(90deg, rgba(5, 5, 6, 0.96), rgba(5, 5, 6, 0.8), rgba(5, 5, 6, 0.88)),
+                url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(120deg, transparent 0 46%, rgba(245, 199, 93, 0.2) 46% 47%, transparent 47% 100%),
+                linear-gradient(70deg, transparent 0 56%, rgba(33, 212, 239, 0.18) 56% 57%, transparent 57% 100%);
+            opacity: 0.86;
+        }
+
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            align-items: center;
+            gap: 34px;
+            min-height: 78svh;
+            padding: 86px 0 34px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 36px;
+            padding: 0 12px;
+            border: 1px solid rgba(33, 212, 239, 0.42);
+            border-radius: 999px;
+            background: rgba(33, 212, 239, 0.1);
+            color: #c8f7ff;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--green);
+            box-shadow: 0 0 18px rgba(47, 230, 161, 0.82);
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            max-width: 820px;
+            margin-bottom: 20px;
+            font-family: "Rajdhani", Arial, sans-serif;
+            font-size: 4.7rem;
+            line-height: 0.92;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 0 0 32px rgba(245, 199, 93, 0.22);
+        }
+
+        .hero-copy {
+            max-width: 760px;
+            margin-bottom: 24px;
+            color: #e3e6ea;
+            font-size: 1.15rem;
+            line-height: 1.75;
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 10px;
+            max-width: 760px;
+            padding: 10px;
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            background: rgba(8, 9, 11, 0.78);
+            box-shadow: var(--shadow);
+        }
+
+        .search-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            padding: 0 8px 0 12px;
+        }
+
+        .search-field svg {
+            flex: 0 0 auto;
+            color: var(--cyan);
+        }
+
+        .search-box input {
+            width: 100%;
+            min-height: 44px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .search-box input::placeholder {
+            color: #777e8b;
+        }
+
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .quick-tags button {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            min-height: 36px;
+            padding: 0 13px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .quick-tags button:hover {
+            color: var(--text);
+            border-color: rgba(245, 199, 93, 0.5);
+        }
+
+        .hero-console {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            background: linear-gradient(180deg, rgba(18, 19, 22, 0.88), rgba(9, 10, 13, 0.94));
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .console-media {
+            position: relative;
+            min-height: 235px;
+            background-image:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.76)),
+                url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .console-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(33, 212, 239, 0.16));
+        }
+
+        .console-badge {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(245, 199, 93, 0.5);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.62);
+            color: var(--gold);
+            font-weight: 900;
+        }
+
+        .console-body {
+            padding: 22px;
+        }
+
+        .console-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 54px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .console-row:last-child {
+            border-bottom: 0;
+        }
+
+        .console-row span {
+            color: var(--soft);
+            font-weight: 800;
+        }
+
+        .console-row strong {
+            text-align: right;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .status-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            border-bottom: 1px solid var(--line);
+            background: var(--line);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 84px;
+            padding: 18px 22px;
+            background: rgba(15, 16, 19, 0.95);
+        }
+
+        .status-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            color: #101010;
+        }
+
+        .status-icon.gold {
+            background: var(--gold);
+        }
+
+        .status-icon.cyan {
+            background: var(--cyan);
+        }
+
+        .status-icon.lime {
+            background: var(--lime);
+        }
+
+        .status-icon.red {
+            background: var(--red);
+        }
+
+        .status-item strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.98rem;
+        }
+
+        .status-item span {
+            display: block;
+            color: var(--soft);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 74px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 28px;
+        }
+
+        .section-kicker {
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin-bottom: 0;
+            font-family: "Rajdhani", Arial, sans-serif;
+            font-size: 2.55rem;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .section-head p {
+            max-width: 420px;
+            margin-bottom: 0;
+            color: var(--muted);
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .chip-btn {
+            min-height: 42px;
+            border-color: var(--line);
+            background: rgba(255, 255, 255, 0.055);
+            color: var(--muted);
+        }
+
+        .chip-btn.active {
+            border-color: rgba(33, 212, 239, 0.66);
+            background: rgba(33, 212, 239, 0.14);
+            color: #dbfbff;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            display: flex;
+            min-width: 0;
+            min-height: 392px;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
+        }
+
+        .service-thumb {
+            position: relative;
+            min-height: 142px;
+            background: #121316;
+            overflow: hidden;
+        }
+
+        .service-thumb img {
+            width: 100%;
+            height: 100%;
+            min-height: 142px;
+            object-fit: cover;
+            filter: saturate(1.16) contrast(1.04);
+            transition: transform 0.28s ease;
+        }
+
+        .service-card:hover .service-thumb img {
+            transform: scale(1.05);
+        }
+
+        .service-thumb::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.74)),
+                linear-gradient(120deg, rgba(255, 255, 255, 0), color-mix(in srgb, var(--accent) 26%, transparent));
+        }
+
+        .service-type {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.52);
+            color: var(--text);
+            font-size: 0.76rem;
+            font-weight: 900;
+        }
+
+        .service-sigil {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            border: 1px solid color-mix(in srgb, var(--accent) 78%, white);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.58);
+            color: var(--accent);
+            font-family: "Rajdhani", Arial, sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .service-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 18px;
+        }
+
+        .service-body h3 {
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+            line-height: 1.25;
+            font-weight: 900;
+            overflow-wrap: anywhere;
+        }
+
+        .service-body p {
+            margin-bottom: 14px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+            font-weight: 600;
+        }
+
+        .mini-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: auto;
+            margin-bottom: 16px;
+        }
+
+        .mini-tags span {
+            min-height: 26px;
+            padding: 5px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            color: #d7dae0;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .pick-btn {
+            width: 100%;
+            min-height: 43px;
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .service-card:hover .pick-btn {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .empty-state {
+            display: none;
+            min-height: 220px;
+            place-items: center;
+            border: 1px dashed var(--line-strong);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .empty-state.show {
+            display: grid;
+        }
+
+        .order-section {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background:
+                linear-gradient(120deg, rgba(255, 79, 93, 0.1), transparent 34%),
+                linear-gradient(240deg, rgba(168, 255, 101, 0.1), transparent 36%),
+                rgba(255, 255, 255, 0.035);
+        }
+
+        .order-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 26px;
+            align-items: stretch;
+        }
+
+        .feature-panel,
+        .order-panel {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(12, 13, 16, 0.88);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-panel {
+            position: relative;
+            overflow: hidden;
+            min-height: 560px;
+            background-image:
+                linear-gradient(180deg, rgba(6, 7, 9, 0.3), rgba(6, 7, 9, 0.92)),
+                url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .feature-panel-content {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 30px;
+        }
+
+        .feature-panel h2 {
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .feature-panel p {
+            margin-bottom: 24px;
+            color: #dfe3e7;
+            line-height: 1.7;
+            font-weight: 650;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .payment-tile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 58px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.42);
+            font-weight: 900;
+        }
+
+        .payment-tile svg {
+            color: var(--gold);
+            flex: 0 0 auto;
+        }
+
+        .order-panel {
+            padding: 26px;
+        }
+
+        .order-panel h2 {
+            margin-bottom: 8px;
+        }
+
+        .order-panel > p {
+            margin-bottom: 22px;
+            color: var(--muted);
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #d6d9df;
+            font-size: 0.86rem;
+            font-weight: 900;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            outline: 0;
+            min-height: 46px;
+            padding: 0 13px;
+            font-weight: 700;
+        }
+
+        textarea {
+            min-height: 118px;
+            padding: 13px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        select option {
+            background: #131419;
+            color: var(--text);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: rgba(33, 212, 239, 0.72);
+            box-shadow: 0 0 0 4px rgba(33, 212, 239, 0.12);
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .order-preview {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1px solid rgba(245, 199, 93, 0.24);
+            border-radius: 8px;
+            background: rgba(245, 199, 93, 0.07);
+            color: #ffe7aa;
+            line-height: 1.7;
+            font-weight: 700;
+            white-space: pre-wrap;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .proof-item {
+            min-height: 210px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .proof-item svg {
+            margin-bottom: 18px;
+            color: var(--accent);
+        }
+
+        .proof-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.18rem;
+            font-weight: 900;
+        }
+
+        .proof-item p {
+            margin-bottom: 0;
+            color: var(--muted);
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        .banner {
+            position: relative;
+            overflow: hidden;
+            padding: 34px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background-image:
+                linear-gradient(90deg, rgba(5, 5, 6, 0.94), rgba(5, 5, 6, 0.64)),
+                url("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1500&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner h2 {
+            max-width: 700px;
+            margin-bottom: 14px;
+        }
+
+        .banner p {
+            max-width: 680px;
+            margin-bottom: 24px;
+            color: #e5e8ec;
+            line-height: 1.7;
+            font-weight: 650;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0;
+            color: var(--soft);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-inner a {
+            color: var(--muted);
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 80;
+            display: none;
+            max-width: min(360px, calc(100% - 40px));
+            padding: 14px 16px;
+            border: 1px solid rgba(47, 230, 161, 0.38);
+            border-radius: 8px;
+            background: rgba(9, 16, 13, 0.96);
+            color: #d9ffe8;
+            box-shadow: var(--shadow);
+            font-weight: 800;
+        }
+
+        .toast.show {
+            display: block;
+            animation: toastIn 0.2s ease;
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .hero-inner,
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-inner {
+                padding-top: 64px;
+            }
+
+            h1 {
+                font-size: 3.8rem;
+            }
+
+            .hero-console {
+                max-width: 680px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .status-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .container {
+                width: min(100% - 28px, 1180px);
+            }
+
+            .nav {
+                min-height: 66px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2.1rem;
+            }
+
+            .hero-copy {
+                font-size: 1rem;
+            }
+
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box .primary-btn {
+                width: 100%;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .section-head {
+                display: block;
+            }
+
+            .section-head p {
+                margin-top: 14px;
+            }
+
+            .proof-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-panel {
+                min-height: 520px;
+            }
+
+            .footer-inner {
+                display: block;
+            }
+        }
+
+        @media (max-width: 560px) {
+            section {
+                padding: 56px 0;
+            }
+
+            .brand-name span {
+                display: none;
+            }
+
+            .nav-actions .ghost-btn {
+                display: none;
+            }
+
+            .hero-inner {
+                min-height: auto;
+                padding: 42px 0 28px;
+            }
+
+            h1 {
+                font-size: 2.42rem;
+            }
+
+            .eyebrow {
+                font-size: 0.74rem;
+            }
+
+            .catalog-grid,
+            .status-strip,
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 0;
+            }
+
+            .console-media {
+                min-height: 200px;
+            }
+
+            .feature-panel-content,
+            .order-panel,
+            .banner {
+                padding: 22px;
+            }
+
+            .order-actions .primary-btn,
+            .order-actions .ghost-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <nav class="container nav" aria-label="Navigasi utama">
+            <a class="brand" href="#top" aria-label="TOP UP ASIK">
+                <span class="brand-mark"><i data-lucide="zap"></i></span>
+                <span class="brand-name">
+                    <strong>TOP UP ASIK</strong>
+                    <span>Game, pulsa, entertainment</span>
+                </span>
+            </a>
+            <div class="nav-links" aria-label="Menu halaman">
+                <a href="#layanan">Layanan</a>
+                <a href="#order">Pesan</a>
+                <a href="#unggulan">Keunggulan</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+            <div class="nav-actions">
+                <a class="ghost-btn" href="#layanan"><i data-lucide="grid-3x3"></i> Katalog</a>
+                <a class="icon-btn" href="#order" aria-label="Buat pesanan"><i data-lucide="shopping-bag"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-label="TOP UP ASIK">
+            <div class="container hero-inner">
+                <div>
+                    <span class="eyebrow"><span class="pulse-dot"></span> Fast digital top up center</span>
+                    <h1>TOP UP ASIK</h1>
+                    <p class="hero-copy">
+                        Tempat top up diamond Mobile Legends, UC PUBG, Free Fire, voucher game, pulsa, paket data, dan langganan entertainment dalam satu website yang cepat, rapi, dan siap dipakai jualan.
+                    </p>
+
+                    <form class="search-box" id="searchForm" role="search">
+                        <div class="search-field">
+                            <i data-lucide="search"></i>
+                            <input id="searchInput" type="search" autocomplete="off" placeholder="Cari Mobile Legends, PUBG, Free Fire, pulsa, Spotify..." aria-label="Cari layanan">
+                        </div>
+                        <button class="primary-btn" type="submit"><i data-lucide="search"></i> Cari</button>
+                    </form>
+
+                    <div class="quick-tags" aria-label="Pencarian populer">
+                        <button type="button" data-search="Mobile Legends">Mobile Legends</button>
+                        <button type="button" data-search="PUBG">PUBG</button>
+                        <button type="button" data-search="Free Fire">Free Fire</button>
+                        <button type="button" data-search="Pulsa">Pulsa</button>
+                        <button type="button" data-search="Spotify">Spotify</button>
+                    </div>
+                </div>
+
+                <aside class="hero-console" aria-label="Ringkasan layanan">
+                    <div class="console-media">
+                        <div class="console-badge"><i data-lucide="flame"></i> Mode Gahar Aktif</div>
+                    </div>
+                    <div class="console-body">
+                        <div class="console-row">
+                            <span>Game</span>
+                            <strong>MLBB, PUBG, FF, Genshin</strong>
+                        </div>
+                        <div class="console-row">
+                            <span>Pulsa</span>
+                            <strong>Telkomsel, XL, Axis, Tri</strong>
+                        </div>
+                        <div class="console-row">
+                            <span>Entertainment</span>
+                            <strong>Spotify, Netflix, YouTube</strong>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <div class="status-strip" aria-label="Fitur utama">
+            <div class="status-item">
+                <span class="status-icon gold"><i data-lucide="scan-line"></i></span>
+                <div>
+                    <strong>Pencarian cepat</strong>
+                    <span>Temukan layanan dari satu kolom</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon cyan"><i data-lucide="gamepad-2"></i></span>
+                <div>
+                    <strong>Game populer</strong>
+                    <span>Diamond, UC, CP, genesis, voucher</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon lime"><i data-lucide="smartphone"></i></span>
+                <div>
+                    <strong>Pulsa dan data</strong>
+                    <span>Nominal kecil sampai besar</span>
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon red"><i data-lucide="badge-check"></i></span>
+                <div>
+                    <strong>Order rapi</strong>
+                    <span>Ringkasan pesanan otomatis</span>
+                </div>
+            </div>
+        </div>
+
+        <section id="layanan">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-kicker">Katalog digital</p>
+                        <h2>Cari, pilih, lanjut order</h2>
+                    </div>
+                    <p>
+                        Daftar layanan dibuat fleksibel untuk top up game, pulsa, paket data, dan entertainment. Tombol pilih langsung mengisi form pesanan cepat.
+                    </p>
+                </div>
+
+                <div class="filters" aria-label="Filter kategori">
+                    <button class="chip-btn active" type="button" data-category="all"><i data-lucide="sparkles"></i> Semua</button>
+                    <button class="chip-btn" type="button" data-category="game"><i data-lucide="gamepad-2"></i> Game</button>
+                    <button class="chip-btn" type="button" data-category="pulsa"><i data-lucide="smartphone"></i> Pulsa & Data</button>
+                    <button class="chip-btn" type="button" data-category="entertainment"><i data-lucide="music-2"></i> Entertainment</button>
+                    <button class="chip-btn" type="button" data-category="voucher"><i data-lucide="ticket"></i> Voucher</button>
+                </div>
+
+                <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+                <div class="empty-state" id="emptyState">
+                    <div>
+                        <i data-lucide="search-x"></i>
+                        <p>Layanan belum ketemu. Coba kata kunci lain seperti MLBB, PUBG, Spotify, atau pulsa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="order-section" id="order">
+            <div class="container order-layout">
+                <div class="feature-panel">
+                    <div class="feature-panel-content">
+                        <p class="section-kicker">Payment hub</p>
+                        <h2>Game, pulsa, hiburan, satu alur</h2>
+                        <p>
+                            Desain ini cocok untuk toko top up yang menerima pembayaran via QRIS, e-wallet, transfer bank, dan admin WhatsApp. Nomor admin bisa diganti dari script HTML.
+                        </p>
+                        <div class="payment-grid">
+                            <div class="payment-tile"><i data-lucide="qr-code"></i> QRIS</div>
+                            <div class="payment-tile"><i data-lucide="wallet-cards"></i> E-Wallet</div>
+                            <div class="payment-tile"><i data-lucide="building-2"></i> Transfer Bank</div>
+                            <div class="payment-tile"><i data-lucide="message-circle"></i> WhatsApp</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="order-panel" id="orderForm">
+                    <p class="section-kicker">Form pesanan cepat</p>
+                    <h2>Siapkan order pelanggan</h2>
+                    <p>
+                        Pilih layanan dari katalog atau isi manual, lalu buat ringkasan pesanan untuk dikirim ke admin.
+                    </p>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="serviceName">Layanan</label>
+                            <input id="serviceName" name="serviceName" type="text" value="Mobile Legends" required>
+                        </div>
+                        <div class="field">
+                            <label for="packageName">Paket</label>
+                            <select id="packageName" name="packageName" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="gameId">User ID / Nomor HP</label>
+                            <input id="gameId" name="gameId" type="text" placeholder="Contoh: 123456789 atau 08xxxx" required>
+                        </div>
+                        <div class="field">
+                            <label for="zoneId">Zone ID / Catatan</label>
+                            <input id="zoneId" name="zoneId" type="text" placeholder="Contoh: 1234, server, atau provider">
+                        </div>
+                        <div class="field full">
+                            <label for="buyerNote">Catatan pelanggan</label>
+                            <textarea id="buyerNote" name="buyerNote" placeholder="Tulis request tambahan, metode bayar, atau username game."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="primary-btn" type="submit"><i data-lucide="clipboard-check"></i> Buat Ringkasan</button>
+                        <a class="ghost-btn" id="whatsappLink" href="#" target="_blank" rel="noopener"><i data-lucide="send"></i> Chat Admin</a>
+                    </div>
+
+                    <div class="order-preview" id="orderPreview">Pesanan akan muncul di sini setelah tombol dibuat.</div>
+                </form>
+            </div>
+        </section>
+
+        <section id="unggulan">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-kicker">Keunggulan toko</p>
+                        <h2>Tampilan premium, alur tetap simpel</h2>
+                    </div>
+                    <p>
+                        Halaman ini dibuat supaya pelanggan bisa langsung menemukan layanan, memilih produk, dan mengirim pesanan tanpa kebingungan.
+                    </p>
+                </div>
+
+                <div class="proof-grid">
+                    <article class="proof-item" style="--accent: var(--cyan);">
+                        <i data-lucide="search-check"></i>
+                        <h3>Pencarian yang terasa cepat</h3>
+                        <p>Input pencarian dan filter kategori bekerja langsung untuk game, pulsa, voucher, dan entertainment.</p>
+                    </article>
+                    <article class="proof-item" style="--accent: var(--gold);">
+                        <i data-lucide="shield-check"></i>
+                        <h3>Katalog tertata</h3>
+                        <p>Setiap kartu punya kategori, layanan, paket populer, dan tombol pilih yang mengarahkan ke form.</p>
+                    </article>
+                    <article class="proof-item" style="--accent: var(--lime);">
+                        <i data-lucide="receipt-text"></i>
+                        <h3>Ringkasan siap kirim</h3>
+                        <p>Form otomatis menyusun teks order agar admin dan pelanggan tidak perlu mengetik ulang dari nol.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak">
+            <div class="container">
+                <div class="banner">
+                    <p class="section-kicker">TOP UP ASIK official desk</p>
+                    <h2>Siap dipakai untuk jualan top up yang kelihatan serius</h2>
+                    <p>
+                        Ganti nomor WhatsApp, paket, dan daftar layanan sesuai harga toko kamu. Struktur website sudah disiapkan untuk game populer, pulsa, data, voucher, dan produk entertainment lainnya.
+                    </p>
+                    <a class="primary-btn" href="#order"><i data-lucide="shopping-cart"></i> Buat Pesanan Sekarang</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <strong>TOP UP ASIK</strong><br>
+                Top up game, pulsa, data, voucher, dan entertainment digital.
+            </div>
+            <div>
+                Nama game dan brand entertainment adalah milik pemegang merek masing-masing. Visual pendukung menggunakan foto dari Unsplash.
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const adminWhatsApp = "6281234567890";
+
+        const imagePool = {
+            game: "https://images.unsplash.com/photo-1556438064-2d7646166914?auto=format&fit=crop&w=900&q=80",
+            gameAlt: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+            phone: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80",
+            music: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+            screen: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=80",
+            voucher: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=900&q=80"
+        };
+
+        const services = [
+            {
+                id: "mobile-legends",
+                name: "Mobile Legends",
+                category: "game",
+                type: "Game",
+                sigil: "ML",
+                accent: "#f5c75d",
+                image: imagePool.game,
+                description: "Diamond, Weekly Diamond Pass, Starlight, dan paket event MLBB.",
+                tags: ["diamond", "mlbb", "moba", "mobile legends"],
+                packages: ["86 Diamonds", "172 Diamonds", "Weekly Diamond Pass", "Starlight Member", "Custom Nominal"]
+            },
+            {
+                id: "pubg-mobile",
+                name: "PUBG Mobile",
+                category: "game",
+                type: "Game",
+                sigil: "PG",
+                accent: "#21d4ef",
+                image: imagePool.gameAlt,
+                description: "UC PUBG Mobile untuk royale pass, skin, crate, dan item event.",
+                tags: ["pubg", "uc", "battle royale"],
+                packages: ["60 UC", "325 UC", "660 UC", "Royale Pass", "Custom Nominal"]
+            },
+            {
+                id: "free-fire",
+                name: "Free Fire",
+                category: "game",
+                type: "Game",
+                sigil: "FF",
+                accent: "#ff4f5d",
+                image: imagePool.game,
+                description: "Diamond Free Fire dan membership mingguan atau bulanan.",
+                tags: ["free fire", "ff", "diamond", "garena"],
+                packages: ["70 Diamonds", "140 Diamonds", "355 Diamonds", "Membership Mingguan", "Custom Nominal"]
+            },
+            {
+                id: "genshin-impact",
+                name: "Genshin Impact",
+                category: "game",
+                type: "Game",
+                sigil: "GI",
+                accent: "#8e7dff",
+                image: imagePool.gameAlt,
+                description: "Genesis Crystal dan Blessing untuk akun Genshin Impact.",
+                tags: ["genshin", "genesis crystal", "welkin"],
+                packages: ["Genesis Crystal 60", "Genesis Crystal 300", "Blessing of the Welkin Moon", "Custom Nominal"]
+            },
+            {
+                id: "call-of-duty-mobile",
+                name: "Call of Duty Mobile",
+                category: "game",
+                type: "Game",
+                sigil: "CP",
+                accent: "#a8ff65",
+                image: imagePool.game,
+                description: "CP CODM untuk battle pass, lucky draw, dan bundle.",
+                tags: ["codm", "call of duty", "cp"],
+                packages: ["80 CP", "400 CP", "800 CP", "Battle Pass", "Custom Nominal"]
+            },
+            {
+                id: "roblox",
+                name: "Roblox",
+                category: "game",
+                type: "Game",
+                sigil: "RB",
+                accent: "#2fe6a1",
+                image: imagePool.gameAlt,
+                description: "Robux dan gift card Roblox untuk kebutuhan avatar dan game pass.",
+                tags: ["roblox", "robux", "gift card"],
+                packages: ["Robux 80", "Robux 400", "Gift Card", "Custom Nominal"]
+            },
+            {
+                id: "valorant",
+                name: "Valorant",
+                category: "voucher",
+                type: "Voucher",
+                sigil: "VP",
+                accent: "#ff4f5d",
+                image: imagePool.voucher,
+                description: "Valorant Points dan voucher Riot untuk skin, bundle, dan battle pass.",
+                tags: ["valorant", "riot", "vp", "voucher"],
+                packages: ["475 VP", "1000 VP", "Battle Pass", "Custom Nominal"]
+            },
+            {
+                id: "steam-wallet",
+                name: "Steam Wallet",
+                category: "voucher",
+                type: "Voucher",
+                sigil: "SW",
+                accent: "#21d4ef",
+                image: imagePool.voucher,
+                description: "Voucher Steam Wallet untuk beli game, DLC, dan item marketplace.",
+                tags: ["steam", "wallet", "voucher", "game pc"],
+                packages: ["Steam 12K", "Steam 45K", "Steam 90K", "Custom Nominal"]
+            },
+            {
+                id: "pulsa-operator",
+                name: "Pulsa All Operator",
+                category: "pulsa",
+                type: "Pulsa",
+                sigil: "HP",
+                accent: "#f5c75d",
+                image: imagePool.phone,
+                description: "Pulsa Telkomsel, Indosat, XL, Axis, Tri, dan Smartfren.",
+                tags: ["pulsa", "telkomsel", "indosat", "xl", "axis", "tri", "smartfren"],
+                packages: ["Pulsa 5K", "Pulsa 10K", "Pulsa 25K", "Pulsa 50K", "Pulsa 100K"]
+            },
+            {
+                id: "paket-data",
+                name: "Paket Data Internet",
+                category: "pulsa",
+                type: "Data",
+                sigil: "GB",
+                accent: "#2fe6a1",
+                image: imagePool.phone,
+                description: "Paket data harian, mingguan, bulanan, dan combo operator.",
+                tags: ["paket data", "internet", "kuota", "data"],
+                packages: ["Data Harian", "Data Mingguan", "Data Bulanan", "Combo Internet", "Custom Paket"]
+            },
+            {
+                id: "spotify-premium",
+                name: "Spotify Premium",
+                category: "entertainment",
+                type: "Entertainment",
+                sigil: "SP",
+                accent: "#a8ff65",
+                image: imagePool.music,
+                description: "Paket musik premium untuk akun Spotify individual atau family.",
+                tags: ["spotify", "music", "premium", "entertainment"],
+                packages: ["Premium 1 Bulan", "Premium 3 Bulan", "Family", "Custom Paket"]
+            },
+            {
+                id: "netflix",
+                name: "Netflix",
+                category: "entertainment",
+                type: "Entertainment",
+                sigil: "NF",
+                accent: "#ff4f5d",
+                image: imagePool.screen,
+                description: "Pembayaran langganan atau voucher streaming Netflix.",
+                tags: ["netflix", "streaming", "film", "entertainment"],
+                packages: ["Basic", "Standard", "Premium", "Custom Paket"]
+            },
+            {
+                id: "youtube-premium",
+                name: "YouTube Premium",
+                category: "entertainment",
+                type: "Entertainment",
+                sigil: "YT",
+                accent: "#f5c75d",
+                image: imagePool.screen,
+                description: "Premium untuk YouTube dan YouTube Music sesuai kebutuhan akun.",
+                tags: ["youtube", "premium", "music", "entertainment"],
+                packages: ["Individual 1 Bulan", "Family", "Student", "Custom Paket"]
+            },
+            {
+                id: "vidio",
+                name: "Vidio Platinum",
+                category: "entertainment",
+                type: "Entertainment",
+                sigil: "VD",
+                accent: "#21d4ef",
+                image: imagePool.screen,
+                description: "Paket streaming olahraga, series, dan hiburan lokal.",
+                tags: ["vidio", "platinum", "streaming", "bola"],
+                packages: ["Platinum 1 Bulan", "Sports", "Diamond", "Custom Paket"]
+            },
+            {
+                id: "disney-hotstar",
+                name: "Disney+ Hotstar",
+                category: "entertainment",
+                type: "Entertainment",
+                sigil: "DS",
+                accent: "#8e7dff",
+                image: imagePool.screen,
+                description: "Paket hiburan keluarga, film, series, dan konten premium.",
+                tags: ["disney", "hotstar", "streaming", "film"],
+                packages: ["Mobile", "Premium", "Tahunan", "Custom Paket"]
+            },
+            {
+                id: "google-play",
+                name: "Google Play Gift Card",
+                category: "voucher",
+                type: "Voucher",
+                sigil: "GP",
+                accent: "#2fe6a1",
+                image: imagePool.voucher,
+                description: "Voucher untuk aplikasi, game, film, buku, dan item digital.",
+                tags: ["google play", "voucher", "gift card", "android"],
+                packages: ["Gift Card 20K", "Gift Card 50K", "Gift Card 100K", "Custom Nominal"]
+            }
+        ];
+
+        const catalogGrid = document.getElementById("catalogGrid");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const searchForm = document.getElementById("searchForm");
+        const filterButtons = document.querySelectorAll("[data-category]");
+        const quickSearchButtons = document.querySelectorAll("[data-search]");
+        const serviceName = document.getElementById("serviceName");
+        const packageName = document.getElementById("packageName");
+        const gameId = document.getElementById("gameId");
+        const zoneId = document.getElementById("zoneId");
+        const buyerNote = document.getElementById("buyerNote");
+        const orderForm = document.getElementById("orderForm");
+        const orderPreview = document.getElementById("orderPreview");
+        const whatsappLink = document.getElementById("whatsappLink");
+        const toast = document.getElementById("toast");
+
+        let activeCategory = "all";
+        let selectedService = services[0];
+
+        function normalize(value) {
+            return value.toLowerCase().trim();
+        }
+
+        function renderCatalog() {
+            const keyword = normalize(searchInput.value);
+            const filtered = services.filter((service) => {
+                const inCategory = activeCategory === "all" || service.category === activeCategory;
+                const searchable = [
+                    service.name,
+                    service.type,
+                    service.category,
+                    service.description,
+                    ...service.tags,
+                    ...service.packages
+                ].join(" ").toLowerCase();
+
+                return inCategory && (!keyword || searchable.includes(keyword));
+            });
+
+            catalogGrid.innerHTML = filtered.map((service) => `
+                <article class="service-card" style="--accent: ${service.accent};">
+                    <div class="service-thumb">
+                        <img src="${service.image}" alt="Visual ${service.name}" loading="lazy">
+                        <span class="service-type">${service.type}</span>
+                        <span class="service-sigil">${service.sigil}</span>
+                    </div>
+                    <div class="service-body">
+                        <h3>${service.name}</h3>
+                        <p>${service.description}</p>
+                        <div class="mini-tags">
+                            ${service.packages.slice(0, 3).map((item) => `<span>${item}</span>`).join("")}
+                        </div>
+                        <button class="pick-btn" type="button" data-pick="${service.id}">
+                            <i data-lucide="shopping-bag"></i> Pilih Layanan
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+
+            emptyState.classList.toggle("show", filtered.length === 0);
+
+            document.querySelectorAll("[data-pick]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const service = services.find((item) => item.id === button.dataset.pick);
+                    if (service) {
+                        selectService(service);
+                        document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                });
+            });
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+
+        function setActiveCategory(category) {
+            activeCategory = category;
+            filterButtons.forEach((button) => {
+                button.classList.toggle("active", button.dataset.category === category);
+            });
+            renderCatalog();
+        }
+
+        function selectService(service) {
+            selectedService = service;
+            serviceName.value = service.name;
+            packageName.innerHTML = service.packages.map((item) => `<option value="${item}">${item}</option>`).join("");
+            buildOrderPreview(false);
+            showToast(`${service.name} masuk ke form pesanan.`);
+        }
+
+        function buildOrderText() {
+            return [
+                "Halo Admin TOP UP ASIK, saya mau order:",
+                `Layanan: ${serviceName.value || "-"}`,
+                `Paket: ${packageName.value || "-"}`,
+                `User ID / Nomor HP: ${gameId.value || "-"}`,
+                `Zone ID / Catatan: ${zoneId.value || "-"}`,
+                `Catatan pelanggan: ${buyerNote.value || "-"}`
+            ].join("\n");
+        }
+
+        function buildOrderPreview(copyToClipboard) {
+            const text = buildOrderText();
+            orderPreview.textContent = text;
+            whatsappLink.href = `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(text)}`;
+
+            if (copyToClipboard && navigator.clipboard) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast("Ringkasan pesanan disalin."))
+                    .catch(() => showToast("Ringkasan pesanan sudah dibuat."));
+            } else if (copyToClipboard) {
+                showToast("Ringkasan pesanan sudah dibuat.");
+            }
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            window.clearTimeout(showToast.timeout);
+            showToast.timeout = window.setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2400);
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            renderCatalog();
+            document.getElementById("layanan").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        searchInput.addEventListener("input", renderCatalog);
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => setActiveCategory(button.dataset.category));
+        });
+
+        quickSearchButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                searchInput.value = button.dataset.search;
+                setActiveCategory("all");
+                renderCatalog();
+                document.getElementById("layanan").scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        orderForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            buildOrderPreview(true);
+        });
+
+        [serviceName, packageName, gameId, zoneId, buyerNote].forEach((field) => {
+            field.addEventListener("input", () => buildOrderPreview(false));
+            field.addEventListener("change", () => buildOrderPreview(false));
+        });
+
+        renderCatalog();
+        selectService(selectedService);
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
